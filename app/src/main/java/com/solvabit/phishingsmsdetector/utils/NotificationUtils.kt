@@ -11,6 +11,7 @@ import com.solvabit.phishingsmsdetector.MainActivity
 import com.solvabit.phishingsmsdetector.R
 import com.solvabit.phishingsmsdetector.models.Message
 
+
 // Notification ID.
 private const val NOTIFICATION_ID = 0
 private val REQUEST_CODE = 0
@@ -71,9 +72,11 @@ fun NotificationManager.sendNotification(message: NotificationMessage, applicati
 //        RemoteViews("com.solvabit.phishingsmsdetector", R.layout.notification_large)
 
     // Build the notification
+    val contentText = null
     builder
-        .setSmallIcon(R.drawable.common_google_signin_btn_icon_dark)
-        .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+        .setSmallIcon(R.drawable.ic_launcher_foreground)
+        .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(contentText))
+
         .setCustomContentView(notificationLayout)
 //        .setCustomBigContentView(notificationLayoutExpanded)
 
